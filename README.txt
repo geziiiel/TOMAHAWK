@@ -38,7 +38,10 @@ LOGS
 
 REQUISITOS
   Windows 10 o superior, cuenta con rol Administrador.
-  Portatil: basta copiar la carpeta (TOMAHAWK.bat + TOMAHAWK.ps1) a
-  cualquier sitio, USB incluido. No instala nada.
+  Portatil: basta copiar la carpeta entera (TOMAHAWK.bat,
+  TOMAHAWK.ps1 y la subcarpeta Pasos\) a cualquier sitio, USB
+  incluido. No instala nada. Cada uno de los 13 pasos vive en
+  su fichero Pasos\01-..13-; si falta alguno, NO arranca y lo
+  dice en rojo antes de tocar nada.
 
 v4.5 - Diagnostico y Reparacion
