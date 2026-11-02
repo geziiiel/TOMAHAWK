@@ -14,14 +14,14 @@
         # try/finally: aunque falle el rename, los servicios SIEMPRE se reinician
         try {
             if ($Config.LimpiarRespaldos) {
-                Get-ChildItem $env:windir -Directory -Filter 'SoftwareDistribution.bak_*' -ErrorAction SilentlyContinue |
+                Get-ChildItem $env:SystemRoot -Directory -Filter 'SoftwareDistribution.bak_*' -ErrorAction SilentlyContinue |
                     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
                 Get-ChildItem (Join-Path $env:SystemRoot 'System32') -Directory -Filter 'catroot2.bak_*' -ErrorAction SilentlyContinue |
                     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
             }
 
             $marca = Get-Date -Format 'yyyyMMddHHmmss'
-            $sd = Join-Path $env:windir 'SoftwareDistribution'
+            $sd = Join-Path $env:SystemRoot 'SoftwareDistribution'
             $cr = Join-Path $env:SystemRoot 'System32\catroot2'
 
             if (Test-Path $sd) { Rename-Item -Path $sd -NewName "SoftwareDistribution.bak_$marca" -ErrorAction Stop }

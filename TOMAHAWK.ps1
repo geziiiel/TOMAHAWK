@@ -507,8 +507,7 @@ function Invoke-DiscosDetectados {
     return $pantalla
 }
 
-$Pasos = [ordered]@{
-}
+$Pasos = [ordered]@{ }
 
 # --- Los 13 pasos viven en Pasos\ (uno por archivo, orden 01..13) ---
 # Cada archivo registra su scriptblock con la clave EXACTA de la
@@ -608,9 +607,6 @@ foreach ($r in $Resultados) {
 
 # --- espacio libre: comparacion inicio vs fin (la limpieza debe notarse) ---
 $EspacioFin = Get-EspacioLibre
-$iniVar  = Get-Variable -Name EspacioInicio -ErrorAction SilentlyContinue
-$EspacioIni = if ($iniVar) { $iniVar.Value } else { @{} }
-if ($null -eq $EspacioIni) { $EspacioIni = @{} }
 Write-Host ""
 Write-Host "==============================================================" -ForegroundColor Yellow
 Write-Host "   Espacio libre en disco:" -ForegroundColor White
@@ -618,8 +614,8 @@ foreach ($k in ($EspacioFin.Keys | Sort-Object)) {
     $gbFin = $EspacioFin[$k] / 1GB
     $poco = $EspacioFin[$k] -lt 10GB
     $color = if ($poco) { [ConsoleColor]::Yellow } else { [ConsoleColor]::White }
-    if ($EspacioIni.ContainsKey($k)) {
-        $gbIni = $EspacioIni[$k] / 1GB
+    if ($EspacioInicio.ContainsKey($k)) {
+        $gbIni = $EspacioInicio[$k] / 1GB
         $delta = $gbFin - $gbIni
         # la linea se arma una sola vez: se imprime por partes (base en
         # color normal, delta en verde) y ese mismo texto va al log

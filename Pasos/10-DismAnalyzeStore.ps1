@@ -7,4 +7,5 @@
 # ============================================================
     $Pasos['DISM AnalyzeStore   -   analisis del almacen'] = {
         DISM /Online /Cleanup-Image /AnalyzeComponentStore
+        $global:PasoNota = "analisis del almacen completado"
     }
