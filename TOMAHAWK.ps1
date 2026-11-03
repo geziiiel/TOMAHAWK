@@ -242,7 +242,6 @@ function Invoke-Async {
     $resultado = [pscustomobject]@{
         Salida        = New-Object 'System.Collections.Generic.List[string]'
         Codigo        = $null
-        Nota          = ""
         Omitido       = $false
         EstadoForzado = ""
         Fallo         = $null
@@ -361,8 +360,6 @@ function Invoke-Async {
         # variables devueltas por el runspace
         $vCod = $rs.SessionStateProxy.PSVariable.Get('LASTEXITCODE')
         if ($vCod) { $resultado.Codigo = $vCod.Value }
-        $vNota = $rs.SessionStateProxy.PSVariable.Get('PasoNota')
-        if ($vNota -and $vNota.Value) { $resultado.Nota = [string]$vNota.Value }
         $vOmitido = $rs.SessionStateProxy.PSVariable.Get('PasoOmitido')
         if ($vOmitido -and $vOmitido.Value) { $resultado.Omitido = $true }
         $vEstado = $rs.SessionStateProxy.PSVariable.Get('PasoEstado')
@@ -411,7 +408,6 @@ function Invoke-Paso {
     elseif ($res.EstadoForzado) {
         # el propio paso pidio otro estado (advertencia detectada en su salida)
         $estado = $res.EstadoForzado
-        if ($res.Nota) { $detalle = $res.Nota }
     }
     else {
         $codigo = $res.Codigo
@@ -423,9 +419,6 @@ function Invoke-Paso {
         }
         elseif ($null -ne $codigo -and $codigo -ne 0) {
             $estado = "FALLO"; $detalle = "codigo $codigo"
-        }
-        elseif ($res.Nota) {
-            $detalle = $res.Nota
         }
     }
 

@@ -39,7 +39,6 @@
         }
 
         if ($eventos.Count -eq 0) {
-            $global:PasoNota = "sin errores de WU en los ultimos 7 dias"
             return
         }
 
@@ -47,9 +46,5 @@
         $repeticiones = if ($top) { [int]$top.Count } else { 0 }
         if ($eventos.Count -ge 3 -or $repeticiones -ge 2) {
             $global:PasoEstado = "AVISO"
-            $global:PasoNota   = ("{0} error(es) de WU en 7 dias (ID {1} x{2})" -f $eventos.Count, $top.Name, $repeticiones)
-        }
-        else {
-            $global:PasoNota = ("{0} error(es) aislado(s) de WU en 7 dias (ver log)" -f $eventos.Count)
         }
     }

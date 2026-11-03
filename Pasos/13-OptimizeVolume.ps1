@@ -23,8 +23,6 @@
         # en PS 5.1, se busca el disco por su numero (DeviceId), el
         # mismo enlace que ya usa el paso DISCOS
         $discosFisicos = @(Get-PhysicalDisk -ErrorAction SilentlyContinue)
-        $hechos = @()
-        $omitidos = @()
         foreach ($v in $volumenes) {
             $l = $v.DriveLetter
 
@@ -32,7 +30,6 @@
             # no se optimiza (CHKDSK y Repair-Volume ya corrieron antes y
             # si esta malo el paso 12 ya suena; aqui solo se omite)
             if ($v.HealthStatus -ne 'Healthy') {
-                $omitidos += ("{0} (salud {1})" -f "${l}:", $v.HealthStatus)
                 $global:PasoEstado = "AVISO"
                 continue
             }
@@ -55,12 +52,10 @@
             if ($pd -and $esSsd) {
                 Write-Output "=== TRIM (ReTrim) ${l}: SSD ==="
                 Optimize-Volume -DriveLetter $l -ReTrim -ErrorAction Stop
-                $hechos += ("{0} TRIM" -f "${l}:")
             }
             elseif ($pd -and $tipo -eq 'HDD') {
                 Write-Output "=== desfragmentar ${l}: HDD ==="
                 Optimize-Volume -DriveLetter $l -Defrag -ErrorAction Stop
-                $hechos += ("{0} defrag" -f "${l}:")
             }
             else {
                 # disco no identificado o de tipo ambiguo (Unspecified):
@@ -69,11 +64,6 @@
                 Write-Output "=== optimizar ${l}: modo automatico (/O) ==="
                 defrag "${l}:" /O
                 if ($global:LASTEXITCODE -ne 0) { throw "defrag /O fallo en ${l}: (codigo $global:LASTEXITCODE)" }
-                $hechos += ("{0} automatico" -f "${l}:")
             }
         }
-
-        $notaOpt = ("{0} volumen(es) optimizados: {1}" -f $hechos.Count, ($hechos -join "; "))
-        if ($omitidos.Count -gt 0) { $notaOpt += ("  |  omitidos: {0}" -f ($omitidos -join "; ")) }
-        $global:PasoNota = $notaOpt
     }

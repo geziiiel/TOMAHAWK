@@ -40,9 +40,5 @@
 
         if ($conErrores.Count -gt 0) {
             $global:PasoEstado = "AVISO"
-            $global:PasoNota   = ("errores de disco en {0} (requiere chkdsk /f)" -f ($conErrores -join " "))
-        }
-        elseif ($sinErrores.Count -gt 0) {
-            $global:PasoNota = ("sin errores de disco en {0}" -f ($sinErrores -join " "))
         }
     }

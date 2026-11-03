@@ -8,5 +8,4 @@
     $Pasos['DISM Cleanup   -   limpieza profunda (/ResetBase)'] = {
         if (-not $Config.ResetBase) { $global:PasoOmitido = $true; return }
         DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase
-        if ($global:LASTEXITCODE -eq 0) { $global:PasoNota = "espacio recuperado" }
     }

@@ -12,10 +12,6 @@
             Enable-WindowsOptionalFeature -Online -FeatureName NetFx3 -All -NoRestart -ErrorAction Stop | Out-Null
             $fx3 = Get-WindowsOptionalFeature -Online -FeatureName NetFx3 -ErrorAction Stop
             if ($fx3.State -eq 'Disabled') { throw "no se pudo habilitar NetFx3" }
-            $global:PasoNota = "NetFx3 habilitado"
-        }
-        else {
-            $global:PasoNota = "NetFx3 correcto"
         }
         $net4 = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" -ErrorAction SilentlyContinue
         if (-not $net4) { throw ".NET Framework 4.x no detectado" }

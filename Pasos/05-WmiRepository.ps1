@@ -13,9 +13,5 @@
             Write-Output "Reparando repositorio WMI (puede tardar)..."
             "Y" | winmgmt /salvagerepository
             if ($global:LASTEXITCODE -ne 0) { throw "salvagerepository fallo (codigo $global:LASTEXITCODE)" }
-            $global:PasoNota = "repositorio reparado"
-        }
-        else {
-            $global:PasoNota = "repositorio consistente"
         }
     }

@@ -12,9 +12,6 @@
         # ademas lo recien escrito casi nunca es basura. Va al principio
         # para que DISM/SFC tengan mas espacio libre por delante.
         $corte = (Get-Date).AddDays(-7)
-        $total = 0
-        $bytes = 0L
-        $enUso = 0
 
         $raices = @($env:TEMP, (Join-Path $env:SystemRoot 'Temp')) |
             Where-Object { $_ -and (Test-Path $_) } | Select-Object -Unique
@@ -26,10 +23,8 @@
             foreach ($f in @($todo | Where-Object { -not $_.PSIsContainer -and $_.LastWriteTime -lt $corte })) {
                 try {
                     Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop
-                    $total++
-                    $bytes += $f.Length
                 }
-                catch { $enUso++ }
+                catch { }
             }
 
             # carpetas vacias que hayan quedado: se comprueba que no
@@ -45,14 +40,5 @@
                     Remove-Item -LiteralPath $d.FullName -Force -ErrorAction SilentlyContinue
                 }
             }
-        }
-
-        if ($total -eq 0) {
-            $global:PasoNota = "sin temporales antiguos"
-        }
-        else {
-            $nota = ("{0} archivo(s), {1} MB liberados" -f $total, [math]::Round($bytes / 1MB, 1))
-            if ($enUso -gt 0) { $nota += (" ({0} en uso)" -f $enUso) }
-            $global:PasoNota = $nota
         }
     }

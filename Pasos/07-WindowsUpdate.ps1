@@ -31,6 +31,4 @@
             Write-Output "Reiniciando servicios..."
             Start-Service -Name BITS, wuauserv, cryptsvc -ErrorAction SilentlyContinue
         }
-
-        $global:PasoNota = "componentes reseteados"
     }

@@ -14,5 +14,4 @@
         Write-Output "Fase 2/2: RestoreHealth"
         DISM /Online /Cleanup-Image /RestoreHealth
         if ($global:LASTEXITCODE -ne 0) { throw "RestoreHealth fallo (codigo $global:LASTEXITCODE)" }
-        $global:PasoNota = "imagen verificada y reparada"
     }

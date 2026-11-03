@@ -34,9 +34,5 @@
 
         if ($advertencias.Count -gt 0) {
             $global:PasoEstado = "AVISO"
-            $global:PasoNota   = ("advertencias en {0} (ver log)" -f ($advertencias -join " "))
-        }
-        else {
-            $global:PasoNota = ("escaneo de {0} volumen(es) finalizado" -f $volumenes.Count)
         }
     }

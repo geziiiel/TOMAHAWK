@@ -18,13 +18,4 @@
         if ($salida -match '(?i)(no\s+(se\s+)?pud\w*\s+reparar|unable to fix)') {
             throw "SFC encontro archivos corruptos y no pudo repararlos (ver log)"
         }
-        elseif ($salida -match '(?i)(repar[oó].*(exito|éxito)|repaired successfully|successfully repaired)') {
-            $global:PasoNota = "archivos corruptos reparados"
-        }
-        elseif ($salida -match '(?i)(did not find any integrity|no se encontraron violaciones|no encontraron violaciones)') {
-            $global:PasoNota = "sin violaciones de integridad"
-        }
-        else {
-            $global:PasoNota = "comprobacion finalizada"
-        }
     }
