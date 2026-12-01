@@ -1,2 +1,6 @@
 desktop.ini
 Thumbs.db
+
+# Utilidades locales de agentes (no forman parte del proyecto)
+.agents/
+skills-lock.json
